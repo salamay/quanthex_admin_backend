@@ -6,9 +6,11 @@ const GROWTH = 'Growth Package';
 const ADVANCE = 'Advance Package';
 const PRO = 'Pro Package';
 const MEGA = 'Mega Package';
+const BOOST = 'Boost Package';
 
 // Max amounts per package
 const STARTER_AMOUNT_MAX = 498.0;
+const BOOST_AMOUNT_MAX = 960.0;
 const GROWTH_AMOUNT_MAX = 1914.0;
 const ADVANCE_AMOUNT_MAX = 4602.0;
 const PRO_AMOUNT_MAX = 10644.0;
@@ -23,7 +25,9 @@ export class EarningCalculator {
         if (noOfReferrals === 0) {
             const baseDefault = 0.1;
             if (packageName === STARTER) return baseDefault * 2;
+            if (packageName === BOOST) return baseDefault * 3;
             if (packageName === GROWTH) return baseDefault * 4;
+
             if (packageName === ADVANCE) return baseDefault * 6;
             if (packageName === PRO) return baseDefault * 7;
             if (packageName === MEGA) return baseDefault * 8;
@@ -32,6 +36,7 @@ export class EarningCalculator {
 
         let totalReward = 0;
         if (packageName === STARTER) totalReward = STARTER_AMOUNT_MAX;
+        else if (packageName === BOOST) totalReward = BOOST_AMOUNT_MAX;
         else if (packageName === GROWTH) totalReward = GROWTH_AMOUNT_MAX;
         else if (packageName === ADVANCE) totalReward = ADVANCE_AMOUNT_MAX;
         else if (packageName === PRO) totalReward = PRO_AMOUNT_MAX;
@@ -56,7 +61,7 @@ export class EarningCalculator {
         } else {
             return 0;
         }
-
+        console.log(`Package: ${packageName}, No of Referrals: ${noOfReferrals}, Denom: ${denom}, Reward Potential: ${rewardPotential} Total : ${(noOfReferrals / denom) * rewardPotential}`);
         return (noOfReferrals / denom) * rewardPotential;
     }
 
@@ -67,13 +72,20 @@ export class EarningCalculator {
             if (noOfReferrals > 36 && noOfReferrals <= 216) return 216;
             if (noOfReferrals >= 216 && noOfReferrals < 1296) return 498;
             return 0;
+        } else if (packageName === BOOST) {
+            if (noOfReferrals <= 6) return 204;
+            if (noOfReferrals > 6 && noOfReferrals <= 36) return 324;
+            if (noOfReferrals > 36 && noOfReferrals <= 216) return 432;
+            if (noOfReferrals >= 216 && noOfReferrals < 1296) return 960;
+            return 0;
         } else if (packageName === GROWTH) {
             if (noOfReferrals <= 6) return 402;
             if (noOfReferrals > 6 && noOfReferrals <= 36) return 648;
             if (noOfReferrals > 36 && noOfReferrals <= 216) return 864;
             if (noOfReferrals >= 216 && noOfReferrals < 1296) return 1914;
             return 0;
-        } else if (packageName === ADVANCE) {
+        } 
+        else if (packageName === ADVANCE) {
             if (noOfReferrals <= 6) return 1002;
             if (noOfReferrals > 6 && noOfReferrals <= 36) return 1440;
             if (noOfReferrals > 36 && noOfReferrals <= 216) return 2160;
