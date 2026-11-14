@@ -61,7 +61,6 @@ export class EarningCalculator {
         } else {
             return 0;
         }
-        console.log(`Package: ${packageName}, No of Referrals: ${noOfReferrals}, Denom: ${denom}, Reward Potential: ${rewardPotential} Total : ${(noOfReferrals / denom) * rewardPotential}`);
         return (noOfReferrals / denom) * rewardPotential;
     }
 
