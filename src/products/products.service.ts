@@ -336,9 +336,9 @@ export class ProductsService {
         const referrals: ReferralDto[] = []
         const query = `SELECT * FROM referrals r
                        LEFT JOIN profiles p ON r.referree_uid = p.uid
-                       WHERE JSON_CONTAINS(r.referral_path, ?) AND r.referral_uid != ? ORDER BY r.referral_created_at ASC`;
+                       WHERE JSON_CONTAINS(r.referral_path, ?) AND r.referral_subscription_id != ? ORDER BY r.referral_created_at ASC`;
         const referralRepository = this.dataSource.manager.getRepository(ReferralEntity)
-        const results: [] = await referralRepository.query(query, [JSON.stringify([subscriptionId]), uid])
+        const results: [] = await referralRepository.query(query, [JSON.stringify([subscriptionId]), subscriptionId])
         this.logger.debug(`Found ${results.length} indirect referrals for user ${uid}`)
         for (const row of results) {
             const referralDto = new ReferralDto()
