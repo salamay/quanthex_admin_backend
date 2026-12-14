@@ -245,7 +245,7 @@ export class ProductsService {
         }
 
         const query = `
-            SELECT r.referral_uid, r.referral_path
+            SELECT r.referral_subscription_id, r.referral_path
             FROM referrals r
             WHERE ${conditions}
         `;
@@ -255,7 +255,7 @@ export class ProductsService {
             const path = typeof ir.referral_path === 'string' ? JSON.parse(ir.referral_path) : ir.referral_path;
             if (!Array.isArray(path)) continue;
             for (let i = 0; i < uids.length; i++) {
-                if (path.includes(subIds[i]) && ir.referral_uid !== uids[i]) {
+                if (path.includes(subIds[i]) && ir.referral_subscription_id !== subIds[i]) {
                     const key = makeKey(uids[i], subIds[i]);
                     countMap.set(key, (countMap.get(key) || 0) + 1);
                 }
