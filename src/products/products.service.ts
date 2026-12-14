@@ -238,10 +238,10 @@ export class ProductsService {
         const countMap = new Map<string, number>();
         if (uids.length === 0) return countMap;
 
-        const conditions = subIds.map(() => `(JSON_CONTAINS(r.referral_path, ?) AND r.referral_uid != ?)`).join(' OR ');
+        const conditions = subIds.map(() => `(JSON_CONTAINS(r.referral_path, ?) AND r.referral_subscription_id != ?)`).join(' OR ');
         const params: string[] = [];
         for (let i = 0; i < uids.length; i++) {
-            params.push(JSON.stringify([subIds[i]]), uids[i]);
+            params.push(JSON.stringify([subIds[i]]), subIds[i]);
         }
 
         const query = `
